@@ -32,3 +32,15 @@ DOM нужен для того, чтобы манипулировать стра
 **children** - коллекция, содержащая только дочерние узлы-элементы (соответствующие тегам).
 
 ### Поиск по DOM:
+
+* `querySelector('css') ` | `querySelectorAll('css')` - по css-селектору
+* `getElementByClassName('classname')` | `getElementsByClassName('classname')` - по классу
+* `getElementById('id')` | `getElementsById('id')` - по id
+* `getElementByName('name')` | `getElementsByName('name')` - по name
+* `getElementByTagName('tag')` | `getElementsByTagName('tag')` по тэгам
+
+**Первая колонка** возвращает первый элемент, **вторая колонка** возвращает список потомков.  
+**'*'** - получить всех потомков
+
+**elem.matches(css)** - метод, проверяющий, удовлетворяет элемент css-селектору.  
+**elem.closest(css)** - метод, ищущий ближайший элемент выше по иерархии DOM (включая elem), удовлетворяющий css-селектору. 
