@@ -194,7 +194,9 @@ _Указанные в style величины измерения перевод�
 
 Метод **getComputedStyle** позволяет получить текущее используемое значение свойства:  
 * getComputedStyle(element) - получить стили элемента.  
-* getComputedStyle(element, 'pseudo') - получить стили с учётом псевдо-элемента (например, псевдокласс :hover).  
+* getComputedStyle(element, 'pseudo') - получить стили с учётом псевдо-элемента (например, псевдокласс :hover).   
+* getComputedStyle(element).property - получить значение конкретного css-свойства элемента.
+* getComputedStyle(element).getPropertyValue('property') - то же самое.
 
 _Метод **getComputedStyle** работает только для полных свойств (полное - marginTop, неполное - margin). Также метод не даёт информацию о псевдоклассе :visited (посещена ли ссылка), чтобы защитить информацию о пользователях._  
 
