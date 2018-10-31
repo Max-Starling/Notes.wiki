@@ -28,7 +28,7 @@
 
 Для рассмотрения общего случая нам понадобится вспомогательная функция (helper):
 ```javascript
-const h = (type, props, ...children) => ({ type, props, children });
+const h = (type, props, ...children) => ({ type, props: props || {}, children });
 ```
 С её помощью мы можем переписать код так:
 ```javascript
@@ -140,4 +140,116 @@ const updateElement = ($parent, newNode, oldNode, index = 0) => {
      );
    }
  }
+```
+
+### Установка props
+
+Чтобы установить props, достаточно взять атрибуры и их значения из JSX и записать их в нашу структуру как поля объекта props.  
+Учтём несколько моментов:  
+* Слово class зарезервировано в JS, поэтому мы не можем его использовать как название свойства и заменим его на className. Нужно так же учесть, что в реальном DOM нет атрибута className.
+```javascript
+<div className="block" />
+```
+* Для атрибутов с булевыми значениями по типу `checked={true}, disabled` удобнее было бы написать отдельную функцию:
+```javascript
+const setBooleanProp = ($target, name, value) => {
+  if (value) {
+    $target.setAttribute(name, value);
+    $target[name] = true;
+  } else {
+    $target[name] = false;
+  }
+};
+```
+* Должна быть возможность добавлять свои свойства (custom properties) и обрабатывать их. Но пока это не требуется и функция может быть:
+```javascript
+const isCustomProp = name => false;
+```
+
+
+С учётом всего этого случая можем написать функцию, которая устанавливает атрибуты узлу реального DOM:  
+```javascript
+const setProp = ($target, name, value) => {
+  if (isCustomProp(name)) {
+    return;
+  } else if (name === ‘className’) {
+    $target.setAttribute(‘class’, value);
+  } else if (typeof value === ‘boolean’) {
+    setBooleanProp($target, name, value);
+  } else {
+    $target.setAttribute(name, value);
+  }
+};
+```
+Теперь мы можем написать функцию, устанавливающую все props элемента:
+```javascript
+const setProps = ($target, props) => {
+  Object.keys(props).forEach(name => {
+    setProp($target, name, props[name]);
+  });
+};
+```
+Наконец, изменим ранее написанную функцию **createElement(node)**, добавив в неё установку props:
+```javascript
+ // ...
+   const $el = document.createElement(node.type);
+   setProps($el, node.props);
+ // ...
+```
+### Сравнение (diffing) props
+На данный момент у нас есть функции для установки props, но так же могут понадобиться функции для их удаления:
+```javascript
+const removeBooleanProp = ($target, name) => {
+  $target.removeAttribute(name);
+  $target[name] = false;
+};
+
+const removeProp = ($target, name, value) => {
+  if (isCustomProp(name)) {
+    return;
+  } else if (name === ‘className’) {
+    $target.removeAttribute(‘class’);
+  } else if (typeof value === ‘boolean’) {
+    removeBooleanProp($target, name);
+  } else {
+    $target.removeAttribute(name);
+  }
+};
+```
+Теперь можно написать функцию обновнения prop, которая будет сравнивать два свойства - старое и новое, и изменять элемент в реальном DOM по необходимости.  
+Возможны случаи:  
+* Свойство с таким именем отсутствует в старом узле - добавляем.  
+* Свойство с таким именем отсуствует в новом узле - удаляем.  
+* Свойство с таким именем присутствует в обоих узлах - устанавливаем значение нового узла.  
+* Свойство и его значение совпадает в обоих узлах - ничего не делаем.  
+Тогда функция будет иметь вид:  
+```javascript
+const updateProp = ($target, name, newValue, oldValue) => {
+  if (!newValue) {
+    removeProp($target, name, oldValue);
+  } else if (!oldValue || newValue !== oldValue) {
+    setProp($target, name, newValue);
+  }
+};
+```
+
+Тогда для обновления всех props можем написать:
+```javascript
+const updateProps = ($target, newProps, oldProps = {}) => {
+  const props = { ...oldProps, ...newProps };
+  Object.keys(props).forEach(name => {
+    updateProp($target, name, newProps[name], oldProps[name]);
+  });
+};
+```
+Изменим теперь ранее написанную функцию **updateElement(...)**, добавив в неё установку props:
+```javascript
+  // ...
+  } else if (newNode.type) {
+    updateProps(
+      $parent.childNodes[index],
+      newNode.props,
+      oldNode.props
+    );
+  // ...
 ```
