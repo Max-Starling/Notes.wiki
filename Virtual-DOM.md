@@ -105,4 +105,39 @@ const createElement = node => {
 - **replaceChild()** - замена узла. Узлы на одном и том же месте в старом и новом деревьях не совпадают.  
 - Ничего не делаем. Узлы совпадают. Идём искать дальше.  
 
-
+Напишем функцию, которая будет сравнивать два узла:
+```javascript
+const isChanged = (nodeA, nodeB) =>
+  (typeof nodeA !== typeof nodeB) ||                  // тип не совпадает (элемент и текст)
+  (typeof nodeA === ‘string’ && nodeA !== nodeB) ||   // текстовые узлы не совпадают
+  (nodeA.type !== nodeB.type)                         // тип элементов не совпадает
+};
+```
+Теперь, воспользовавшись этой функцией, напишем функцию для сравнения, учитывающую все возможные случаи:
+```javascript
+const updateElement = ($parent, newNode, oldNode, index = 0) => {
+  if (!oldNode) {                                     // в старом дереве отсутствует узел -> добавляем
+    $parent.appendChild(createElement(newNode));
+  } else if (!newNode) {                              // в ноном дереве отсутствует узел -> удаляем по индексу                                     
+    $parent.removeChild($parent.childNodes[index]);   // по-умолчанию индекс = 0
+  } else if (isChanged(newNode, oldNode)) {           // если узлы не совпадают, то заменяем старый узел на новый
+    $parent.replaceChild(createElement(newNode), $parent.childNodes[index]);
+  }
+};
+```
+Осталось рассмотреть один случай, когда дочерние узлы элементов не совпадают. Здесь мы должны сравнить дочерние узлы и изменить при необходимости. По сути, нужно вызвать **updateElement()** для каждого из них, что снова пораждает рекурсию.
+```javascript
+ //...
+ else if (newNode.type) {                             // если новый узел имеет тип, то он является
+   const newLength = newNode.children.length;         // элементом (утиная типизация), и мы сравниваем 
+   const oldLength = oldNode.children.length;         // его детей, а затем обновляем по необходимости
+   for (let i = 0; i < newLength || i < oldLength; i++) {
+     updateElement(
+       $parent.childNodes[index],
+       newNode.children[i],
+       oldNode.children[i],
+       i,
+     );
+   }
+ }
+```
