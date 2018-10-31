@@ -82,7 +82,7 @@ const createElement = node => (typeof node === ‘string’)
   ? document.createTextNode(node)
   : document.createElement(node.type);
 ```
-Подумаем теперь о **дочерних элементах **(children). Так как они являются узлами, то их так же можно создать с помощью **createElement(node)**. Получается рекурсия. Затем добавляем их с помощью **appendChild**. Таким образом к функция примет вид:
+Подумаем теперь о **дочерних элементах(children)**. Так как они являются узлами, то их так же можно создать с помощью **createElement(node)**. Получается рекурсия. Затем добавляем их с помощью **appendChild**. Таким образом к функция примет вид:
 ```javascript
 const createElement = node => {
  if (typeof node === ‘string’) {
