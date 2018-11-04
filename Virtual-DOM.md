@@ -253,3 +253,56 @@ const updateProps = ($target, newProps, oldProps = {}) => {
     );
   // ...
 ```
+
+### События
+Попробуем реализовать обработку событий как в реакт:
+```javascript
+<button onClick={() => console.log('qq')} />
+```
+Напишем функцию, которая позволяет выделять события из других props:
+```javascript
+const isEventProp = name => /^on/.test(name);
+```
+Напишем функцию, которая удаляет префикс 'on':
+```javascript
+const extractEventName = name => name.slice(2).toLowerCase();
+```
+Поместим в ранее написанную пустую функцию для пользовательских свойств:
+```javascript
+const isCustomProp = name => isEventProp(name);
+```
+Теперь можем написать функцию для добавления обработчиков событий:
+```javascript
+const addEventListeners = ($target, props) => {
+  Object.keys(props).forEach(name => {
+    if (isEventProp(name)) {
+      $target.addEventListener(
+        extractEventName(name),
+        props[name],
+      );
+    }
+  });
+};
+```
+Вызовем её при создании элемента после установки props:
+```javascript
+ // ...
+   const $el = document.createElement(node.type);
+   setProps($el, node.props);
+   addEventListeners($el, node.props);
+ // ...
+```
+При такой реализации события будут установлены только один раз: при создании элемента. Чтобы обновить их, создадим новое пользовательское свйоство **forceUpdate**. Тогда к функции, проверяющей все изменения, добавится одна строки
+```javascript
+const isChanged = (nodeA, nodeB) =>
+  (typeof nodeA !== typeof nodeB) ||                 
+  (typeof nodeA === ‘string’ && nodeA !== nodeB) ||   
+  (nodeA.type !== nodeB.type) ||                      
+  nodeA.props.forceUpdate                             // новое свойство
+};
+```
+Если это свойство изменяется, то узел будет полностью пересоздан (в том числе и все его события).  
+Так же мы не хотим, чтобы это свойство попало в реальный DOM, поэтому добавим ещё одну проверку:
+```javascript
+const isCustomProp = name => isEventProp(name) || name === 'forceUpdate';
+```
