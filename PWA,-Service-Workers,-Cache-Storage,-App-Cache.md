@@ -12,3 +12,5 @@ _Это можно обойти с помощью флага **Insecure origins 
 (о частых проблемах)
 
 (о работе с remote devices)
+
+https://codelabs.developers.google.com/codelabs/sw-precache/#4
