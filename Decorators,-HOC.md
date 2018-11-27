@@ -7,3 +7,4 @@ https://habr.com/post/277021/
 https://stackoverflow.com/questions/31771856/decorators-on-functions
 https://github.com/wycats/javascript-decorators/issues/32
 https://github.com/acdlite/recompose/issues/20
+https://netbasal.com/create-and-test-decorators-in-javascript-85e8d5cf879c
