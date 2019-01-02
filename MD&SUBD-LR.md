@@ -1,3 +1,149 @@
+# LR 3.1
+
+```sql
+
+--ПРОСТЕЙШИЕ ЗАПРОСЫ
+
+--1. Выдать информацию об отделах, расположенных в Chicago и New York.
+
+SELECT * 
+FROM DEPT 
+WHERE DEPTADDR IN ('NEW YORK', 'CHICAGO'); 
+
+--ФУНКЦИИ
+
+--2. Найти минимальную заработную плату, начисленную в 2009 году.
+
+SELECT MIN(SALVALUE) AS MIN_SALARY_IN_2007 
+FROM SALARY 
+WHERE YEAR = 2007; 
+
+--3. Выдать информацию обо всех работниках, родившихся не позднее 1 января 1960 года.
+--TO_DATE( string1 [, format_mask] [, nls_language] ) 
+
+SELECT * 
+FROM EMP 
+WHERE BIRTHDATE <= TO_DATE('01-01-1960','dd-mm-yyyy');
+
+--4. Подсчитать число работников, сведения о которых имеются в базе данных.
+
+SELECT COUNT(*) 
+FROM EMP; 
+
+--5. Найти работников, чьё имя состоит из одного слова. Имена выдать на нижнем регистре, 
+--с удалением стоящей справа буквы t.
+--RTRIM( string1, [ trim_string ] ) 
+
+SELECT RTRIM(LOWER(EMPNAME), 't') AS FORMATTED_NAME 
+FROM EMP 
+WHERE EMPNAME NOT LIKE('% %'); 
+
+--6. Выдать информацию о работниках, указав дату рождения в формате день(число), месяц(название), 
+--год(название). 
+
+SELECT EMPNO, EMPNAME, TO_CHAR(BIRTHDATE, 'DD-MONTH-YEAR') AS FORMATTED_BIRTHDATE 
+FROM EMP; 
+
+SELECT EMPNO, EMPNAME, TO_CHAR(BIRTHDATE, 'DD-MONTH-YYYY') AS FORMATTED_BIRTHDATE 
+FROM EMP; 
+
+--7. Выдать информацию о должностях, изменив названия должности “CLERK” и “DRIVER” на “WORKER”.
+--DECODE( expression , search , result [, search , result]... [, default] ) 
+
+SELECT DECODE(JOBNAME, 'DRIVER', 'WORKER', 'CLERK', 'WORKER', JOBNAME) AS FORMATTED_JOB 
+FROM JOB; 
+
+--HAVING
+
+--8. Определите среднюю зарплату за годы, в которые были начисления не менее чем за три месяца.
+
+SELECT YEAR, AVG(SALVALUE) AS AVERAGE_VALUE 
+FROM SALARY 
+GROUP BY YEAR 
+HAVING COUNT(MONTH) >= 3; 
+
+--СОЕДИНЕНИЕ ПО РАВЕНСТВУ
+
+--9. Выведете ведомость получения зарплаты с указанием имен служащих.
+
+SELECT EMP.EMPNAME, SALARY.MONTH, SALARY.SALVALUE 
+FROM EMP, SALARY 
+WHERE EMP.EMPNO = SALARY.EMPNO; 
+
+--СОЕДИНЕНИЕ НЕ ПО РАВЕНСТВУ:
+
+--10. Укажите  сведения о начислении сотрудникам зарплаты, попадающей в вилку: минимальный оклад 
+--по должности - минимальный оклад по должности плюс пятьсот. Укажите соответствующую вилке  должность.
+
+SELECT EMP.EMPNAME, JOB.JOBNAME, SALARY.SALVALUE, JOB.MINSALARY 
+FROM SALARY 
+INNER JOIN EMP 
+ON SALARY.EMPNO = EMP.EMPNO 
+INNER JOIN CAREER 
+ON CAREER.EMPNO = EMP.EMPNO 
+INNER JOIN JOB 
+ON JOB.JOBNO = CAREER.JOBNO 
+WHERE SALARY.SALVALUE > JOB.MINSALARY 
+AND SALARY.SALVALUE < JOB.MINSALARY + 500; 
+
+--ОБЪЕДИНЕНИЕ ТАБЛИЦ
+
+--ВНУТРЕННЕЕ
+
+--11. Укажите сведения о заработной плате, совпадающей с минимальными окладами по должностям 
+--(с указанием этих должностей).
+
+SELECT EMP.EMPNAME, SALARY.SALVALUE, JOB.MINSALARY, JOB.JOBNAME 
+FROM SALARY 
+INNER JOIN EMP 
+ON SALARY.EMPNO = EMP.EMPNO 
+INNER JOIN CAREER 
+ON EMP.EMPNO = CAREER.EMPNO 
+INNER JOIN JOB 
+ON CAREER.JOBNO = JOB.JOBNO 
+WHERE SALARY.SALVALUE = JOB.MINSALARY; 
+
+--ЕСТЕСТВЕННОЕ
+
+--12. Найдите  сведения о карьере сотрудников с указанием вместо номера сотрудника его имени.
+
+SELECT EMP.EMPNAME, SALARY.STARTDATE, JOB.ENDDATE 
+FROM EMP 
+NATURAL JOIN CAREER; 
+
+--ПРОСТОЕ ВНУТРЕННЕЕ СОЕДИНЕНИЕ
+
+--13. Найдите  сведения о карьере сотрудников с указанием вместо номера сотрудника его имени.
+
+SELECT EMP.EMPNAME, CAREER.STARTDATE, CAREER.ENDDATE 
+FROM EMP 
+INNER JOIN CAREER 
+ON EMP.EMPNO = CAREER.EMPNO; 
+
+--ОБЪЕДИНЕНИЕ ТРЁХ И БОЛЬШЕГО ЧИСЛА ТАБЛИЦ
+
+--14. Выдайте сведения о карьере сотрудников с указанием их имён, наименования должности, и 
+--названия отдела.
+
+SELECT EMP.EMPNAME, JOB.DEPTNAME, JOB.JOBNAME, CAREER.STARTDATE, CAREER.ENDDATE 
+FROM EMP 
+NATURAL JOIN CAREER 
+NATURAL JOIN DEPT 
+NATURAL JOIN JOB 
+ORDER BY EMP.EMPNAME, CAREER.STARTDATE; 
+
+--15. Выдайте сведения о карьере сотрудников с указанием их имён. Выдайте сведения о карьере 
+-- сотрудников с указанием их имён. Какой вид внешнего объединения Вы использовали? Составьте запрос
+-- с использованием противоположного вида соединения. Составьте запрос с использованием полного
+-- внешнего соединения.
+
+SELECT EMP.EMPNAME, CAREER.STARTDATE, CAREER.ENDDATE 
+FROM EMP 
+RIGHT OUTER JOIN CAREER 
+ON EMP.EMPNO = CAREER.EMPNO 
+ORDER BY EMP.EMPNAME, CAREER.STARTDATE; 
+```
+
 # LR 3.2
 
 ```sql
