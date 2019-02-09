@@ -33,6 +33,7 @@
 {} + {} + 0 --> NaN 
 {} + {} + "8" --> "NaN8"
 {} + 8 + {} + [] --> "8[object Object]"  
+{} + undefined + {} + [] --> "NaN[object Object]"
 
 // Обычно {} ~ "[object Object]", [] ~ "", null ~ 0
 [] + [] --> "" / 0  
