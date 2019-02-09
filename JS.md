@@ -14,6 +14,7 @@
 {} + {} + [] --> "NaN" / NaN  
 {} + {} + [] + {} --> "[object Object][object Object][object Object]" / NaN  
 {} + {} + 0 --> NaN / NaN  
+{} + {} + "8" --> "NaN8" / NaN  
 {} + "" --> 0 / -0  
 {} + "8" --> 8 / -8  
 {} + "8y" --> NaN / NaN  
@@ -25,6 +26,7 @@
 {} + [] + "8" --> "08" / -8  
 {} + [] + "8y" --> "08y" / NaN  
 {} + [] + {} --> "[object Object][object Object]"  
+{} + 8 + {} --> "[object Object]8[object Object]"  
 {} + 8 + {} + [] --> "8[object Object]"  
 
 [] + [] --> "" / 0  
