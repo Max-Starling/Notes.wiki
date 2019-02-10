@@ -35,7 +35,7 @@
 {} + 8 + {} + [] --> "8[object Object]"  
 {} + undefined + {} + [] --> "NaN[object Object]"
 
-// Обычно {} ~ "[object Object]", [] ~ "", null ~ 0
+// Обычно {} ~ "[object Object]", [] ~ "", null ~ 0, boolean ~ 0 / 1
 [] + [] --> "" / 0  
 [] + "" --> "" / 0  
 [] + {} --> "[object Object]" / NaN  
@@ -52,6 +52,7 @@
 0 + [] --> "0" // 0  
 0 + [] + {} --> "0[object Object]" / NaN  
 null + 8 --> 8 / -8  
+false + true --> 1 / -1
 
 
 // Операторы && / || читаются cлева-направо. Оператор && прерывается на первом false,
