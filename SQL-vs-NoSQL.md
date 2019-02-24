@@ -187,6 +187,6 @@ SQL базы данных однозначно впереди.
 подойдут больше. 
 
 
-https://medium.com/devschacht/node-hero-chapter-5-dd79607858f2
-http://wisedata.ru/2016/04/13/rec-sql-nosql-whatdif/
+https://medium.com/devschacht/node-hero-chapter-5-dd79607858f2  
+http://wisedata.ru/2016/04/13/rec-sql-nosql-whatdif/  
 https://tproger.ru/translations/sql-nosql-database-models/
