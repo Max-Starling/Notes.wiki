@@ -38,9 +38,9 @@ const sequelize = new Sequelize(
 ```js
 {
   "development": {
-    "username": "root",
-    "password": "fafafa",
-    "database": "starling",
+    "username": "username",
+    "password": "password",
+    "database": "db_name",
     "host": "127.0.0.1",
     "dialect": "mysql"
   }
