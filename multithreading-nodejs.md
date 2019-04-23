@@ -1,4 +1,5 @@
 https://medium.com/devschacht/a-cartoon-intro-to-arraybuffers-and-sharedarraybuffers-952198b0a1c9  
+http://aosabook.org/en/posa/from-socialcalc-to-ethercalc.html#multi-core-scaling  
 https://tproger.ru/translations/guide-to-threads-in-node-js/  
 https://itnext.io/multi-threading-and-multi-process-in-node-js-ffa5bb5cde98  
 https://medium.com/lazy-engineering/node-worker-threads-b57a32d84845  
