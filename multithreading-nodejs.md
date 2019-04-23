@@ -13,3 +13,4 @@ https://github.com/tc39/ecmascript_sharedmem/blob/master/TUTORIAL.md
 https://lucasfcosta.com/2017/04/30/JavaScript-From-Workers-to-Shared-Memory.html  
 https://stackoverflow.com/questions/48346490/what-does-the-atomics-object-do-in-javascript  
 https://www.alibabacloud.com/blog/improving-redis-performance-through-multi-thread-processing_594150  
+https://github.com/audreyt/node-webworker-threads  
