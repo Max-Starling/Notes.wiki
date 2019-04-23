@@ -22,6 +22,12 @@ I'd look into the multi-process model + shared memory. That lets you support Sha
 
 Cross-platform shared memory has issues of its own but they are tractable: it's mostly working around platform quirks and limitations. Drudge work but nothing that is insurmountable.
 
+***
+
+The programming language goal is to support multiple (isolated) instances running on the same process without limiting capabilities of the framework since Google’s V8 engine already supports multiple and concurrent isolates. Every single isolate has its own heap memory and garbage collection.
+
+***
+
 https://medium.com/devschacht/a-cartoon-intro-to-arraybuffers-and-sharedarraybuffers-952198b0a1c9  
 http://aosabook.org/en/posa/from-socialcalc-to-ethercalc.html#multi-core-scaling  
 https://news.ycombinator.com/item?id=6834179  
