@@ -66,3 +66,5 @@ Signature используется, чтобы подтвердить, что о
 https://jwt.io/  
 https://www.rdegges.com/2018/please-stop-using-local-storage/  
 https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage  
+https://stormpath.com/blog/jwt-the-right-way  
+https://stackoverflow.com/questions/34817617/should-jwt-be-stored-in-localstorage-or-cookie  
