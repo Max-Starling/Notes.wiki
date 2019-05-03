@@ -68,3 +68,4 @@ https://www.rdegges.com/2018/please-stop-using-local-storage/
 https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage  
 https://stormpath.com/blog/jwt-the-right-way  
 https://stackoverflow.com/questions/34817617/should-jwt-be-stored-in-localstorage-or-cookie  
+https://stackoverflow.com/questions/27067251/where-to-store-jwt-in-browser-how-to-protect-against-csrf?noredirect=1&lq=1  
