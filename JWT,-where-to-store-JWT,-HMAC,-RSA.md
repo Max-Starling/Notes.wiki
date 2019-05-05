@@ -64,11 +64,12 @@ Signature используется, чтобы подтвердить, что о
 В Auth0 выдаётся JWT в результате процесса аутентификации. Когда пользователь входит в систему с использованием Auth0, создаётся JWT, подписывается (с помощью HMAC/RSA) и отправляется пользователю. Затем этот токен будет использоваться для аутентификации и авторизации с помощью API-интерфейсов, которые предоставят доступ к их защищённым маршрутам и ресурам.
 
 https://jwt.io/  
+https://blog.usejournal.com/sessionless-authentication-withe-jwts-with-node-express-passport-js-69b059e4b22c  
 https://logrocket.com/blog/jwt-authentication-best-practices/  
 https://auth0.com/docs/security/store-tokens  
-
 https://www.rdegges.com/2018/please-stop-using-local-storage/  
 https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage  
 https://stormpath.com/blog/jwt-the-right-way  
+https://developer.okta.com/blog/2017/08/17/why-jwts-suck-as-session-tokens  
 https://stackoverflow.com/questions/34817617/should-jwt-be-stored-in-localstorage-or-cookie  
 https://stackoverflow.com/questions/27067251/where-to-store-jwt-in-browser-how-to-protect-against-csrf?noredirect=1&lq=1  
