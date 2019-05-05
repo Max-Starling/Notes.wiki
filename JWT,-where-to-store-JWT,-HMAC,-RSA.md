@@ -65,6 +65,7 @@ Signature используется, чтобы подтвердить, что о
 
 https://jwt.io/  
 https://logrocket.com/blog/jwt-authentication-best-practices/  
+https://auth0.com/docs/security/store-tokens  
 https://www.rdegges.com/2018/please-stop-using-local-storage/  
 https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage  
 https://stormpath.com/blog/jwt-the-right-way  
