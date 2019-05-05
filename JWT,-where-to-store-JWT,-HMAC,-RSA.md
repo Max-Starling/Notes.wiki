@@ -64,6 +64,7 @@ Signature используется, чтобы подтвердить, что о
 В Auth0 выдаётся JWT в результате процесса аутентификации. Когда пользователь входит в систему с использованием Auth0, создаётся JWT, подписывается (с помощью HMAC/RSA) и отправляется пользователю. Затем этот токен будет использоваться для аутентификации и авторизации с помощью API-интерфейсов, которые предоставят доступ к их защищённым маршрутам и ресурам.
 
 https://jwt.io/  
+https://logrocket.com/blog/jwt-authentication-best-practices/  
 https://www.rdegges.com/2018/please-stop-using-local-storage/  
 https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage  
 https://stormpath.com/blog/jwt-the-right-way  
