@@ -11,3 +11,9 @@ https://medium.com/slite/avoiding-n-1-requests-in-graphql-including-within-subsc
 https://medium.com/@weblab_tech/graphql-everything-you-need-to-know-58756ff253d8  
 
 Epic - https://redux-observable.js.org/docs/basics/Epics.html  
+
+Auth:  
+https://graphql-modules.com/docs/introduction/understanding-session  
+https://blog.apollographql.com/authorization-in-graphql-452b1c402a9  
+https://medium.com/the-guild/authentication-and-authorization-in-graphql-and-how-graphql-modules-can-help-fadc1ee5b0c2  
+https://stackoverflow.com/questions/51977753/apollo-2-0-0-graphql-cookie-session  
