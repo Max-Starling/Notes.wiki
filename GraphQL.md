@@ -2,6 +2,7 @@
 https://graphql.org/learn/validation/  
 https://www.apollographql.com/docs/react/advanced/subscriptions  
 https://www.howtographql.com/basics/1-graphql-is-the-better-rest/  
+https://blog.apollographql.com/a-guide-to-authentication-in-graphql-e002a4039d1  
 https://hackernoon.com/how-graphql-replaces-redux-3fff8289221d  
 https://blog.apollographql.com/reducing-our-redux-code-with-react-apollo-5091b9de9c2a  
 https://medium.freecodecamp.org/how-to-update-the-apollo-clients-cache-after-a-mutation-79a0df79b840  
